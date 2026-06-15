@@ -60,7 +60,7 @@ add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/../version.c
 add_custom_target(version_cf ALL DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../version.c)
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -Wno-unused-variable -std=gnu11 -g3 -Wall -Wno-maybe-uninitialized -Wno-error=maybe-uninitialized -Wmissing-braces -fno-strict-aliasing -ffunction-sections -fdata-sections -Wdouble-promotion -Wno-deprecated-declarations")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DESTIMATOR=StateEstimatorType${ESTIMATOR} -DCONTROLLER=ControllerType${CONTROLLER} -DCONFIG_SENSORS_SITL -DSENSORS_FORCE=SensorImplementation_sitl")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DESTIMATOR=StateEstimatorType${ESTIMATOR} -DCONFIG_CONTROLLER_OOT  -DCONFIG_SENSORS_SITL -DSENSORS_FORCE=SensorImplementation_sitl")
 
 #set (CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} --specs=nano.specs -T ${CF2_SITL_SRCS_DIR}/../tools/make/F405/linker/FLASH.ld")
 # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -Wno-deprecated-declarations")
@@ -210,6 +210,7 @@ set(SRCS
   ${CF2_SITL_SRCS_DIR}/modules/src/controller/controller_indi.c
   ${CF2_SITL_SRCS_DIR}/modules/src/controller/position_controller_indi.c
   ${CF2_SITL_SRCS_DIR}/modules/src/controller/controller_brescianini.c
+  ${CF2_SITL_SRCS_DIR}/modules/src/controller/controller_oot.c
   ${CF2_SITL_SRCS_DIR}/modules/src/power_distribution_sitl.c
 
   #High level commander
@@ -246,7 +247,7 @@ add_executable(cf2 ${SRCS})
 
 target_link_libraries(cf2 ${CMAKE_THREAD_LIBS_INIT} m)
 
-target_compile_options(cf2 PUBLIC -DCONFIG_DECK_FORCE -DCONFIG_ESTIMATOR_KALMAN_ENABLE -DCONFIG_ESTIMATOR_UKF_ENABLE -DCRAZYFLIE_FW -DCONFIG_PLATFORM_SITL -DARCH_64)
+target_compile_options(cf2 PUBLIC -DCONFIG_DECK_FORCE -DCONFIG_ESTIMATOR_KALMAN_ENABLE -DCONFIG_ESTIMATOR_UKF_ENABLE -DCONFIG_CONTROLLER_OOT -DCRAZYFLIE_FW -DCONFIG_PLATFORM_SITL -DARCH_64)
 target_compile_definitions(cf2 PUBLIC CONFIG_PLATFORM_SITL)
 
 # Check if linker supports --no-warn-rwx-segments (added in binutils 2.39)
