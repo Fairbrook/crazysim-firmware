@@ -12,8 +12,8 @@
 #include "autoconf.h"
 #endif
 
-#define DEFAULT_CONTROLLER ControllerTypePID
-static ControllerType currentController = ControllerTypeAutoSelect;
+#define DEFAULT_CONTROLLER ControllerTypeOot
+static ControllerType currentController = ControllerTypeOot;
 
 static void initController();
 
